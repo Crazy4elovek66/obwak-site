@@ -303,6 +303,33 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
+.sf-plan-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sf-plan-old-price {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-plan-promo-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 137, 84, 0.18);
+  border: 1px solid rgba(212, 137, 84, 0.45);
+  color: var(--copper);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .sf-plan-per-month {
   margin-top: 6px;
   font-size: 13px;

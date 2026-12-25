@@ -44,7 +44,7 @@
         1.1. Исполнитель обязуется оказать Заказчику услуги по предоставлению платного доступа
         к программному веб-сервису для фоновой автоматизации рутинных действий, мониторинга и
         аналитики игровых профилей «Общак Бот» с интерфейсом управления в
-        Telegram на выбранный период подписки (1, 3, 6 или 12 месяцев), а Заказчик обязуется
+        Telegram на выбранный период подписки (<span id="sf-offer-periods">1, 3, 6 или 12 месяцев</span>), а Заказчик обязуется
         оплатить указанные услуги.
       </p>
       <p>
@@ -76,7 +76,7 @@
         2.1. Стоимость услуг определяется согласно актуальной тарифной сетке, опубликованной на
         сайте веб-сервиса «Общак Бот»:
       </p>
-      <ul>
+      <ul id="sf-offer-plans-list">
         <li>1 месяц - 169 рублей;</li>
         <li>3 месяца - 449 рублей;</li>
         <li>6 месяцев - 799 рублей;</li>
@@ -159,5 +159,24 @@
   </main>
 
   <footer id="contacts" class="sf-footer"><div class="sf-container sf-footer-inner"><div><div><strong>Беззубцев Илья Романович (самозанятый, плательщик НПД)</strong></div><div>ИНН: 344208863705</div><div>E-mail: <a href="mailto:obwakbot@gmail.com">obwakbot@gmail.com</a></div><div>Поддержка в Telegram: <a href="https://t.me/wick_mode" target="_blank" rel="noopener noreferrer">@wick_mode</a></div><div>Поддержка: ежедневно с 10:00 до 22:00 (МСК)</div></div><div class="sf-footer-links"><a href="/offer">Публичная оферта</a><a href="/privacy">Политика конфиденциальности</a></div></div></footer>
+  <script>
+    (function () {
+      const listEl = document.getElementById("sf-offer-plans-list");
+      const periodsEl = document.getElementById("sf-offer-periods");
+      if (!listEl && !periodsEl) return;
+      fetch("https://zvezdoed.space/obwak/api/plans.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data || !data.success) return;
+          if (listEl && typeof data.offer_plans_html === "string" && data.offer_plans_html.trim()) {
+            listEl.innerHTML = data.offer_plans_html;
+          }
+          if (periodsEl && typeof data.offer_periods_text === "string" && data.offer_periods_text.trim()) {
+            periodsEl.textContent = data.offer_periods_text;
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
 </body>
 </html>

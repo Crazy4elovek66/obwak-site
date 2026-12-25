@@ -205,21 +205,37 @@
         noticeEl.textContent = "";
       }
 
-      document.querySelectorAll("[data-plan-code]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selected = {
-            code: btn.getAttribute("data-plan-code") || "",
-            title: btn.getAttribute("data-plan-title") || "",
-            price: btn.getAttribute("data-plan-price") || "",
-          };
-          titleEl.textContent = "Тариф: " + selected.title;
-          priceEl.textContent = selected.price + " ₽";
-          agreeCb.checked = false;
-          noticeEl.classList.remove("is-visible");
-          noticeEl.textContent = "";
-          modal.classList.add("is-open");
+      const plansGrid = document.querySelector(".sf-plans-grid");
+
+      function openOrderModalFromBtn(btn) {
+        selected = {
+          code: btn.getAttribute("data-plan-code") || "",
+          title: btn.getAttribute("data-plan-title") || "",
+          price: btn.getAttribute("data-plan-price") || "",
+        };
+        titleEl.textContent = "Тариф: " + selected.title;
+        priceEl.textContent = selected.price + " ₽";
+        agreeCb.checked = false;
+        noticeEl.classList.remove("is-visible");
+        noticeEl.textContent = "";
+        modal.classList.add("is-open");
+      }
+
+      if (plansGrid) {
+        plansGrid.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest("[data-plan-code]") : null;
+          if (btn) openOrderModalFromBtn(btn);
         });
-      });
+
+        fetch("https://zvezdoed.space/obwak/api/plans.json", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.success && typeof data.plans_html === "string" && data.plans_html.trim()) {
+              plansGrid.innerHTML = data.plans_html;
+            }
+          })
+          .catch(() => {});
+      }
 
       closeBtn.addEventListener("click", closeModal);
       modal.addEventListener("click", (e) => {
